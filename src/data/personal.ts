@@ -1,50 +1,62 @@
 import type { PersonalInfo } from "@/types/portfolio";
 
 /**
- * Verified personal metadata for Muhammed Ansil M.
- * Unverified contact handles, locations, and external URLs remain null (`pending`)
- * until verified source details are supplied in a later phase.
+ * Verified personal & career profile data for Muhammed Ansil M.
  */
 export const PERSONAL_INFO: PersonalInfo = {
   fullName: "Muhammed Ansil M",
   shortName: "Ansil",
   brandName: "ANSIL",
   monogram: "MA",
-  portfolioTitle: "3D Personal Portfolio",
-  roleEyebrow: "UI & UX SPECIALIST",
+  portfolioTitle: "Full-Stack Software Engineer",
+  roleEyebrow: "PYTHON · DJANGO · REACT.JS",
   roleHeadlinePrimary: "FULL STACK",
-  roleHeadlineSecondary: "DEVELOPER",
-  phaseLabel: "3D Interactive Portfolio",
+  roleHeadlineSecondary: "ENGINEER",
+  phaseLabel: "Python · Django · React.js · Docker",
   heroSummary:
-    "Personal portfolio foundation for Muhammed Ansil M. Built with a modular Next.js App Router architecture and dark design system ready for verified content and interactive 3D scenes.",
+    "Full-Stack Developer and BCA undergraduate with 1 year of hands-on industry experience building and revamping web applications using Python, Django, Django REST Framework, React.js, and Docker.",
   aboutSummary:
-    "This section is structured to present Muhammed Ansil M's verified background, engineering focus, and technical journey once confirmed profile copy is provided.",
-  location: null,
-  availability: null,
-  email: null,
+    "Full-Stack Developer and Computer Applications undergraduate (BCA) with 1 year of hands-on industry experience building and revamping web applications using Python, Django, Django REST Framework, React.js, and Docker. Experienced in REST API integration, relational database architecture (PostgreSQL, MySQL), containerized development workflows, and responsive UI/UX engineering. Fluent in English and eager to contribute to cloud-integrated software engineering teams globally.",
+  location: "Malappuram, Kerala, India",
+  availability: "Open to Full-Stack Engineering & Global Internships",
+  phone: "+91 8086335051",
+  email: "mhdansil6543@gmail.com",
   resumeUrl: null,
   copyrightYear: 2026,
+  languages: [
+    { language: "English", proficiency: "Fluent – Working Language" },
+    { language: "Malayalam", proficiency: "Native" },
+    { language: "Arabic", proficiency: null },
+  ],
+  strengths: [
+    "Problem-solving",
+    "Collaborative teamwork",
+    "Continuous learning",
+    "Open-source & tech community engagement",
+    "Cloud infrastructure",
+    "Full-stack engineering",
+  ],
   socials: [
     {
       id: "github",
       platform: "github",
       label: "GitHub",
-      href: null,
-      handle: null,
-      status: "pending",
-    },
-    {
-      id: "linkedin",
-      platform: "linkedin",
-      label: "LinkedIn",
-      href: null,
-      handle: null,
-      status: "pending",
+      href: "https://github.com/mhdansil6543-cell",
+      handle: "github.com/mhdansil6543-cell",
+      status: "verified",
     },
     {
       id: "email",
       platform: "email",
       label: "Email",
+      href: "mailto:mhdansil6543@gmail.com",
+      handle: "mhdansil6543@gmail.com",
+      status: "verified",
+    },
+    {
+      id: "linkedin",
+      platform: "linkedin",
+      label: "LinkedIn",
       href: null,
       handle: null,
       status: "pending",

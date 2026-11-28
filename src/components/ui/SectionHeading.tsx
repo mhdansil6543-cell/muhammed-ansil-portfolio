@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { Reveal, StaggerContainer, StaggerItem } from "@/components/animations";
 import { GradientText } from "./GradientText";
 
 export interface SectionHeadingProps {
@@ -12,8 +13,8 @@ export interface SectionHeadingProps {
 }
 
 /**
- * Consistent section title block combining a monospace eyebrow label,
- * a Space Grotesk heading, optional gradient highlight, and constrained summary copy.
+ * Consistent section title block combining a blurred eyebrow reveal,
+ * upward clip heading entrance, and faded summary copy.
  */
 export function SectionHeading({
   id,
@@ -27,30 +28,43 @@ export function SectionHeading({
   const isCentered = align === "center";
 
   return (
-    <div
+    <StaggerContainer
+      staggerDelay={0.08}
+      delayChildren={0.02}
       className={cn(
         "flex flex-col gap-3",
-        isCentered ? "items-center text-center mx-auto max-w-2xl" : "items-start text-start max-w-2xl",
+        isCentered
+          ? "mx-auto max-w-2xl items-center text-center"
+          : "max-w-2xl items-start text-start",
         className,
       )}
     >
-      <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-secondary">
-        {eyebrow}
-      </p>
-      <h2 id={id} className="text-heading-2 font-bold tracking-tight text-foreground">
-        {title}
-        {highlight ? (
-          <>
-            {" "}
-            <GradientText variant="accent">{highlight}</GradientText>
-          </>
-        ) : null}
-      </h2>
-      {description ? (
-        <p className="max-w-[65ch] text-base text-muted sm:text-lg leading-relaxed">
-          {description}
+      <StaggerItem variant="blurReveal">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-secondary">
+          {eyebrow}
         </p>
+      </StaggerItem>
+      <Reveal variant="clipUpReveal" delay={0.06}>
+        <h2
+          id={id}
+          className="text-heading-2 font-bold tracking-tight text-foreground"
+        >
+          {title}
+          {highlight ? (
+            <>
+              {" "}
+              <GradientText variant="accent">{highlight}</GradientText>
+            </>
+          ) : null}
+        </h2>
+      </Reveal>
+      {description ? (
+        <StaggerItem variant="fadeUp">
+          <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
+            {description}
+          </p>
+        </StaggerItem>
       ) : null}
-    </div>
+    </StaggerContainer>
   );
 }

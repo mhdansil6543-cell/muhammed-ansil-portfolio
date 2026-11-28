@@ -1,4 +1,11 @@
 import { Box, Layers, ShieldCheck } from "lucide-react";
+import {
+  AnimatedSection,
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+  TiltCard,
+} from "@/components/animations";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -30,76 +37,102 @@ const ARCHITECTURE_PILLARS = [
 ] as const;
 
 /**
- * Phase 1 About section providing verified identity metadata slots
- * and system architecture pillars without fabricating personal biography claims.
+ * Animated About section preserving verified metadata slots and interactive pillar cards
+ * with sequential reveals and controlled desktop 3D hover tilt.
  */
 export function AboutSection() {
   return (
     <SectionWrapper id="about" labelledby="about-heading" surface="surface">
-      <Container size="xl">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              id="about-heading"
-              eyebrow="01 // About"
-              title="Profile &"
-              highlight="Foundation"
-              description={PERSONAL_INFO.aboutSummary}
-            />
+      <AnimatedSection>
+        <Container size="xl">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <SectionHeading
+                id="about-heading"
+                eyebrow="01 // About"
+                title="Profile &"
+                highlight="Foundation"
+                description={PERSONAL_INFO.aboutSummary}
+              />
 
-            <div className="mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-secondary">
-                  Profile Metadata
-                </span>
-                <Badge variant="primary" mono>
-                  Phase 1 Slot
-                </Badge>
-              </div>
-              <dl className="mt-4 grid grid-cols-1 gap-3 text-sm">
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt className="text-muted">Owner</dt>
-                  <dd className="font-medium text-foreground">{PERSONAL_INFO.fullName}</dd>
-                </div>
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt className="text-muted">Location</dt>
-                  <dd className="font-mono text-xs text-muted">
-                    {PERSONAL_INFO.location ?? "Pending verification"}
-                  </dd>
-                </div>
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt className="text-muted">Availability</dt>
-                  <dd className="font-mono text-xs text-muted">
-                    {PERSONAL_INFO.availability ?? "Pending verification"}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:col-span-7 lg:grid-cols-1 xl:grid-cols-3">
-            {ARCHITECTURE_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <article
-                  key={pillar.id}
-                  className="flex flex-col gap-3 rounded-2xl border border-border bg-surface/90 p-5 sm:p-6 transition-colors hover:border-[#8B5CF6]/45"
-                >
-                  <div className="flex size-10 items-center justify-center rounded-xl border border-[#8B5CF6]/40 bg-[#8B5CF6]/12 text-secondary">
-                    <Icon aria-hidden="true" className="size-5" />
+              <Reveal variant="scaleReveal" delay={0.12} className="mt-6">
+                <div className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-[#8B5CF6]/45 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+                    <span className="font-mono text-xs uppercase tracking-wider text-secondary">
+                      Profile Metadata
+                    </span>
+                    <Badge variant="primary" mono>
+                      Phase 1 Slot
+                    </Badge>
                   </div>
-                  <h3 className="text-heading-3 font-semibold text-foreground">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted">
-                    {pillar.description}
-                  </p>
-                </article>
-              );
-            })}
+                  <dl className="mt-4 text-sm">
+                    <StaggerContainer
+                      staggerDelay={0.09}
+                      delayChildren={0.15}
+                      className="grid grid-cols-1 gap-3"
+                    >
+                      <StaggerItem
+                        variant="fadeUp"
+                        className="flex flex-wrap justify-between gap-2"
+                      >
+                        <dt className="text-muted">Owner</dt>
+                        <dd className="font-medium text-foreground">
+                          {PERSONAL_INFO.fullName}
+                        </dd>
+                      </StaggerItem>
+                      <StaggerItem
+                        variant="fadeUp"
+                        className="flex flex-wrap justify-between gap-2"
+                      >
+                        <dt className="text-muted">Location</dt>
+                        <dd className="font-mono text-xs text-muted">
+                          {PERSONAL_INFO.location ?? "Pending verification"}
+                        </dd>
+                      </StaggerItem>
+                      <StaggerItem
+                        variant="fadeUp"
+                        className="flex flex-wrap justify-between gap-2"
+                      >
+                        <dt className="text-muted">Availability</dt>
+                        <dd className="font-mono text-xs text-muted">
+                          {PERSONAL_INFO.availability ?? "Pending verification"}
+                        </dd>
+                      </StaggerItem>
+                    </StaggerContainer>
+                  </dl>
+                </div>
+              </Reveal>
+            </div>
+
+            <StaggerContainer
+              staggerDelay={0.11}
+              delayChildren={0.1}
+              className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:col-span-7 lg:grid-cols-1 xl:grid-cols-3"
+            >
+              {ARCHITECTURE_PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <StaggerItem key={pillar.id} variant="fadeUp" className="h-full">
+                    <TiltCard maxTiltDeg={3}>
+                      <article className="group flex h-full flex-col gap-3 rounded-2xl border border-border bg-surface/90 p-5 transition-all duration-300 hover:border-[#8B5CF6]/55 hover:shadow-[0_14px_36px_rgb(139_92_246_/_0.12)] sm:p-6">
+                        <div className="flex size-10 items-center justify-center rounded-xl border border-[#8B5CF6]/40 bg-[#8B5CF6]/12 text-secondary transition-transform duration-300 group-hover:scale-105">
+                          <Icon aria-hidden="true" className="size-5" />
+                        </div>
+                        <h3 className="text-heading-3 font-semibold text-foreground">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-muted">
+                          {pillar.description}
+                        </p>
+                      </article>
+                    </TiltCard>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerContainer>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </AnimatedSection>
     </SectionWrapper>
   );
 }

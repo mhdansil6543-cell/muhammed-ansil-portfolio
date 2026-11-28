@@ -24,6 +24,17 @@ export interface SocialLink {
   status: "verified" | "pending";
 }
 
+export interface LanguageItem {
+  language: string;
+  proficiency: string | null;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string | null;
+}
+
 export interface PersonalInfo {
   fullName: string;
   shortName: string;
@@ -38,30 +49,38 @@ export interface PersonalInfo {
   aboutSummary: string;
   location: string | null;
   availability: string | null;
+  phone: string | null;
   email: string | null;
   resumeUrl: string | null;
   copyrightYear: number;
+  languages: LanguageItem[];
+  strengths: string[];
   socials: SocialLink[];
 }
 
 export interface SkillEntry {
   name: string;
-  note?: string;
 }
 
 export interface SkillGroup {
   id: string;
   title: string;
   description: string;
+  accent: "primary" | "secondary";
   items: SkillEntry[];
   status: "verified" | "placeholder";
 }
 
+export type ProjectCategory = "All" | "Full-Stack" | "Data & AI" | "CMS & Web";
+
 export interface ProjectItem {
   id: string;
   title: string;
+  category: Exclude<ProjectCategory, "All">;
   summary: string;
+  highlights: string[];
   tags: string[];
+  architectureStyle: "microservices" | "fullstack" | "commerce" | "analytics" | "cms";
   repositoryUrl: string | null;
   liveUrl: string | null;
   status: "verified" | "placeholder";

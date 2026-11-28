@@ -14,8 +14,10 @@ export interface SectionWrapperProps {
 
 const SURFACE_CLASSES: Record<SectionSurface, string> = {
   default: "bg-transparent",
-  surface: "bg-surface/45 border-y border-border/70",
-  subtle: "bg-surface/25 border-y border-border/50",
+  surface:
+    "border-y border-border/45 bg-gradient-to-b from-surface/55 via-surface/35 to-background/60",
+  subtle:
+    "border-y border-border/35 bg-gradient-to-b from-surface/35 via-surface/20 to-background/45",
 };
 
 /**

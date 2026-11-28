@@ -82,13 +82,12 @@ export function useCharacterIdle(
       activeRig: CharacterRig,
       delta: number,
       elapsedTime: number,
-      isPaused: boolean,
       simplified = false,
       reducedMotion = false,
     ) => {
       const mixer = mixerRef.current;
 
-      if (isPaused) {
+      if (reducedMotion) {
         for (const [obj, transform] of frame0PoseRef.current.entries()) {
           obj.position.copy(transform.pos);
           obj.quaternion.copy(transform.quat);
@@ -97,10 +96,28 @@ export function useCharacterIdle(
           mixer.setTime(0);
         }
         activeRig.root.position.y = 0;
-        setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.eyeBlinkLeft, 0);
-        setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.eyeBlinkRight, 0);
-        setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.eyeSquintLeft, 0);
-        setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.eyeSquintRight, 0);
+        // Preserve gentle blinking even in reduced-motion stable pose so face feels alive without continuous sway
+        let blinkWeight = 0;
+        if (blinkProgressRef.current >= 0) {
+          blinkProgressRef.current += delta;
+          const progress = blinkProgressRef.current / BLINK_DURATION_SEC;
+          if (progress >= 1) {
+            blinkProgressRef.current = -1;
+            blinkTimerRef.current = 3.2 + Math.random() * 3.0;
+            blinkWeight = 0;
+          } else {
+            blinkWeight = Math.sin(progress * Math.PI);
+          }
+        } else {
+          blinkTimerRef.current -= delta;
+          if (blinkTimerRef.current <= 0) {
+            blinkProgressRef.current = 0;
+          }
+        }
+        setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.eyeBlinkLeft, blinkWeight);
+        setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.eyeBlinkRight, blinkWeight);
+        setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.eyeSquintLeft, blinkWeight * 0.2);
+        setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.eyeSquintRight, blinkWeight * 0.2);
         setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.mouthSmileLeft, 0.14);
         setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.mouthSmileRight, 0.14);
         setMorphTargetWeight(activeRig, AVATAR_MORPH_NAMES.browInnerUp, 0.04);
@@ -111,20 +128,18 @@ export function useCharacterIdle(
         mixer.update(delta);
       }
 
-      const floatAmplitude = reducedMotion ? 0 : simplified ? 0.005 : 0.01;
-      activeRig.root.position.y =
-        floatAmplitude > 0 ? Math.sin(elapsedTime * 1.15) * floatAmplitude : 0;
+      const floatAmplitude = simplified ? 0.005 : 0.01;
+      activeRig.root.position.y = Math.sin(elapsedTime * 1.15) * floatAmplitude;
 
       // Subtle breathing expansion on Spine2 and shoulders layered atop idle clip
       const breathWave = Math.sin(elapsedTime * 1.45);
-      const chestAmplitude = reducedMotion ? 0.009 : 0.014;
       if (activeRig.bones.spine2) {
-        breathEulerRef.current.set(breathWave * chestAmplitude, 0, 0, "XYZ");
+        breathEulerRef.current.set(breathWave * 0.014, 0, 0, "XYZ");
         breathQuatRef.current.setFromEuler(breathEulerRef.current);
         activeRig.bones.spine2.quaternion.multiply(breathQuatRef.current);
       }
 
-      if (!simplified && !reducedMotion) {
+      if (!simplified) {
         if (activeRig.bones.leftShoulder) {
           breathEulerRef.current.set(0, 0, breathWave * 0.012, "XYZ");
           breathQuatRef.current.setFromEuler(breathEulerRef.current);

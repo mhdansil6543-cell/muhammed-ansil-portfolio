@@ -6,17 +6,15 @@ import * as THREE from "three";
 import { COLORS } from "@/styles/tokens";
 
 export interface FloatingOrbProps {
-  isPaused: boolean;
   osReducedMotion: boolean;
   isNarrowViewport?: boolean;
 }
 
 /**
  * Secondary atmospheric glowing purple orb floating gently in the upper-right 3D background.
- * Animates via refs inside `useFrame` and freezes cleanly when paused or under reduced motion.
+ * Animates via refs inside `useFrame` and stays static under `prefers-reduced-motion`.
  */
 export function FloatingOrb({
-  isPaused,
   osReducedMotion,
   isNarrowViewport = false,
 }: FloatingOrbProps) {
@@ -33,7 +31,7 @@ export function FloatingOrb({
       return;
     }
 
-    if (isPaused || osReducedMotion) {
+    if (osReducedMotion) {
       group.position.set(basePosition[0], basePosition[1], basePosition[2]);
       group.scale.setScalar(1);
       if (haloMatRef.current) {

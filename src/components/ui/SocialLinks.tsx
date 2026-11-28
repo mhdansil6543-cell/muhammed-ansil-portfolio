@@ -1,4 +1,5 @@
 import { ArrowUpRight, Globe, Mail } from "lucide-react";
+import { StaggerContainer, StaggerItem } from "@/components/animations";
 import { cn } from "@/lib/cn";
 import type { SocialLink, SocialPlatform } from "@/types/portfolio";
 
@@ -7,6 +8,7 @@ export interface SocialLinksProps {
   showLabels?: boolean;
   variant?: "pill" | "minimal";
   orientation?: "horizontal" | "vertical";
+  immediate?: boolean;
   className?: string;
 }
 
@@ -48,13 +50,18 @@ export function SocialLinks({
   showLabels = true,
   variant = "pill",
   orientation = "horizontal",
+  immediate = false,
   className,
 }: SocialLinksProps) {
   const isVertical = orientation === "vertical";
   const isMinimal = variant === "minimal";
 
   return (
-    <ul
+    <StaggerContainer
+      as="ul"
+      staggerDelay={0.07}
+      delayChildren={0.05}
+      immediate={immediate}
       className={cn(
         "flex flex-wrap items-center gap-3",
         isVertical && "flex-row md:flex-col md:items-start md:gap-2",
@@ -67,7 +74,7 @@ export function SocialLinks({
         if (isVerified && item.href) {
           const isExternal = item.href.startsWith("http");
           return (
-            <li key={item.id}>
+            <StaggerItem as="li" variant="fadeUp" key={item.id}>
               <a
                 href={item.href}
                 target={isExternal ? "_blank" : undefined}
@@ -77,7 +84,7 @@ export function SocialLinks({
                   "inline-flex items-center justify-center transition-all",
                   isMinimal
                     ? "size-10 rounded-lg text-foreground/85 hover:-translate-y-0.5 hover:text-secondary"
-                    : "min-h-11 min-w-11 gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-foreground hover:border-[#8B5CF6]/65 hover:bg-surface-elevated",
+                    : "min-h-11 min-w-11 gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-foreground hover:-translate-y-0.5 hover:border-[#8B5CF6]/65 hover:bg-surface-elevated",
                 )}
               >
                 <PlatformIcon platform={item.platform} />
@@ -86,27 +93,27 @@ export function SocialLinks({
                   <ArrowUpRight aria-hidden="true" className="size-3.5 text-muted" />
                 ) : null}
               </a>
-            </li>
+            </StaggerItem>
           );
         }
 
         if (isMinimal) {
           return (
-            <li key={item.id}>
+            <StaggerItem as="li" variant="fadeUp" key={item.id}>
               <span
                 role="img"
                 aria-label={`${item.label} profile link pending verification`}
                 title={`${item.label} URL pending verification`}
-                className="inline-flex size-10 items-center justify-center rounded-lg text-muted/55"
+                className="inline-flex size-10 items-center justify-center rounded-lg text-muted/55 transition-colors hover:text-muted"
               >
                 <PlatformIcon platform={item.platform} />
               </span>
-            </li>
+            </StaggerItem>
           );
         }
 
         return (
-          <li key={item.id}>
+          <StaggerItem as="li" variant="fadeUp" key={item.id}>
             <span
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed border-border bg-surface/55 px-4 py-2 text-sm text-muted"
               title={`${item.label} URL pending verification`}
@@ -117,9 +124,9 @@ export function SocialLinks({
                 Pending
               </span>
             </span>
-          </li>
+          </StaggerItem>
         );
       })}
-    </ul>
+    </StaggerContainer>
   );
 }

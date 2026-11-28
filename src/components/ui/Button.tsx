@@ -47,7 +47,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center rounded-xl font-medium transition-colors duration-150 select-none disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-xl font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 select-none disabled:pointer-events-none disabled:opacity-50";
 
 /**
  * Reusable accessible Button component supporting both native `<button>` actions

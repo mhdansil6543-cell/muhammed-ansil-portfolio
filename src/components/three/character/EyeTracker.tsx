@@ -35,32 +35,11 @@ export function useEyeTracker() {
       rig: CharacterRig,
       targetWorldPos: THREE.Vector3,
       delta: number,
-      isPaused: boolean,
     ) => {
       const { head, leftEye, rightEye } = rig.bones;
       const { leftEye: restLeft, rightEye: restRight } = rig.restQuaternions;
 
       if (!head || !leftEye || !rightEye || !restLeft || !restRight) {
-        return;
-      }
-
-      if (isPaused) {
-        leftAnglesRef.current.yaw = 0;
-        leftAnglesRef.current.pitch = 0;
-        rightAnglesRef.current.yaw = 0;
-        rightAnglesRef.current.pitch = 0;
-
-        leftEye.quaternion.copy(restLeft);
-        rightEye.quaternion.copy(restRight);
-
-        setMorphTargetWeight(rig, AVATAR_MORPH_NAMES.eyeLookUpLeft, 0);
-        setMorphTargetWeight(rig, AVATAR_MORPH_NAMES.eyeLookUpRight, 0);
-        setMorphTargetWeight(rig, AVATAR_MORPH_NAMES.eyeLookDownLeft, 0);
-        setMorphTargetWeight(rig, AVATAR_MORPH_NAMES.eyeLookDownRight, 0);
-        setMorphTargetWeight(rig, AVATAR_MORPH_NAMES.eyeLookInLeft, 0);
-        setMorphTargetWeight(rig, AVATAR_MORPH_NAMES.eyeLookOutLeft, 0);
-        setMorphTargetWeight(rig, AVATAR_MORPH_NAMES.eyeLookInRight, 0);
-        setMorphTargetWeight(rig, AVATAR_MORPH_NAMES.eyeLookOutRight, 0);
         return;
       }
 

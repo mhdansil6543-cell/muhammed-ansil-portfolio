@@ -29,7 +29,6 @@ export function HeroSceneCanvas({ className }: HeroSceneCanvasProps) {
   const osReducedMotion = useReducedMotion();
   const webglSupported = useWebGLSupport();
 
-  const [isMotionPaused, setIsMotionPaused] = useState(false);
   const [status, setStatus] = useState<SceneLifecycleStatus>("INITIALIZING");
   const [fallbackReason, setFallbackReason] =
     useState<SceneFallbackReason | null>(null);
@@ -116,10 +115,6 @@ export function HeroSceneCanvas({ className }: HeroSceneCanvasProps) {
     setStatus("ERROR");
   }, []);
 
-  const handleToggleMotion = useCallback(() => {
-    setIsMotionPaused((prev) => !prev);
-  }, []);
-
   const stageClassName = cn("h-full w-full", className);
 
   if (webglSupported === null) {
@@ -159,9 +154,7 @@ export function HeroSceneCanvas({ className }: HeroSceneCanvasProps) {
       <SceneErrorBoundary fallback={<SceneFallback reason="error" />}>
         <Renderer
           status={status}
-          isPaused={isMotionPaused}
           osReducedMotion={osReducedMotion}
-          onToggleMotion={handleToggleMotion}
           onRendererReady={handleRendererReady}
           onSceneReady={handleSceneReady}
           onAnimationReady={handleAnimationReady}

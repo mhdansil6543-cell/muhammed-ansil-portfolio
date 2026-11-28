@@ -38,35 +38,10 @@ export function useHeadTracker() {
       rig: CharacterRig,
       targetWorldPos: THREE.Vector3,
       delta: number,
-      isPaused: boolean,
       simplified = false,
     ) => {
       const { head, neck } = rig.bones;
       if (!head) {
-        return;
-      }
-
-      if (isPaused) {
-        currentAnglesRef.current.yaw = NEUTRAL_HEAD_YAW_OFFSET;
-        currentAnglesRef.current.pitch = NEUTRAL_EYE_LEVEL_LIFT;
-        if (neck) {
-          deltaEuler.current.set(
-            NEUTRAL_EYE_LEVEL_LIFT * 0.35,
-            NEUTRAL_HEAD_YAW_OFFSET * 0.35,
-            0,
-            "YXZ",
-          );
-          deltaQuat.current.setFromEuler(deltaEuler.current);
-          neck.quaternion.premultiply(deltaQuat.current);
-        }
-        deltaEuler.current.set(
-          NEUTRAL_EYE_LEVEL_LIFT * 0.65,
-          NEUTRAL_HEAD_YAW_OFFSET * 0.65,
-          0,
-          "YXZ",
-        );
-        deltaQuat.current.setFromEuler(deltaEuler.current);
-        head.quaternion.multiply(deltaQuat.current);
         return;
       }
 

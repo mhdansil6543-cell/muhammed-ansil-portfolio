@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Canvas, type RootState } from "@react-three/fiber";
-import { Pause, Play } from "lucide-react";
 import type { SceneFallbackReason, SceneLifecycleStatus } from "@/types/three";
 import { useHeroPointer } from "./character/HeroPointerContext";
 import { HeroScene } from "./HeroScene";
@@ -11,9 +10,7 @@ import { SceneLoader } from "./SceneLoader";
 
 export interface HeroCanvasRendererProps {
   status: SceneLifecycleStatus;
-  isPaused: boolean;
   osReducedMotion: boolean;
-  onToggleMotion: () => void;
   onRendererReady: () => void;
   onSceneReady: () => void;
   onAnimationReady: () => void;
@@ -26,9 +23,7 @@ export interface HeroCanvasRendererProps {
  */
 export function HeroCanvasRenderer({
   status,
-  isPaused,
   osReducedMotion,
-  onToggleMotion,
   onRendererReady,
   onSceneReady,
   onAnimationReady,
@@ -38,11 +33,6 @@ export function HeroCanvasRenderer({
   const stageContainerRef = useRef<HTMLDivElement | null>(null);
   const [contextLost, setContextLost] = useState(false);
   const cleanupListenersRef = useRef<(() => void) | null>(null);
-  const isPausedRef = useRef(isPaused);
-
-  useEffect(() => {
-    isPausedRef.current = isPaused;
-  }, [isPaused]);
 
   useEffect(() => {
     registerStageElement(stageContainerRef.current);
@@ -65,7 +55,7 @@ export function HeroCanvasRenderer({
           height: canvas.clientHeight,
           dpr: state.viewport.dpr,
           renderer: gl?.getParameter(gl.RENDERER),
-          isPaused: isPausedRef.current,
+          autoStart: true,
         });
       }
 
@@ -121,7 +111,7 @@ export function HeroCanvasRenderer({
 
       <div aria-hidden="true" className="relative z-0 h-full w-full">
         <Canvas
-          frameloop={isPaused ? "demand" : "always"}
+          frameloop="always"
           shadows="percentage"
           dpr={[1, 2]}
           style={{ width: "100%", height: "100%", display: "block" }}
@@ -135,7 +125,6 @@ export function HeroCanvasRenderer({
           onCreated={handleCreated}
         >
           <HeroScene
-            isPaused={isPaused}
             osReducedMotion={osReducedMotion}
             onSceneReady={onSceneReady}
             onAnimationReady={onAnimationReady}
@@ -146,34 +135,8 @@ export function HeroCanvasRenderer({
       {/* Seamless lower vignette melting torso & dark WebGL stage into hero background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-background via-background/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-background via-background/60 to-transparent"
       />
-
-      <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center md:bottom-6">
-        <button
-          type="button"
-          onClick={onToggleMotion}
-          aria-label={isPaused ? "Resume 3D motion" : "Pause 3D motion"}
-          title={
-            osReducedMotion
-              ? "Reduced decorative motion active; pause or resume 3D animation"
-              : "Pause or resume 3D character motion"
-          }
-          className="pointer-events-auto inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border-strong/75 bg-background/70 px-3.5 py-1.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted backdrop-blur-md transition-colors hover:border-secondary/60 hover:text-foreground"
-        >
-          {isPaused ? (
-            <>
-              <Play aria-hidden="true" className="size-3 text-secondary" />
-              <span>Resume Motion</span>
-            </>
-          ) : (
-            <>
-              <Pause aria-hidden="true" className="size-3 text-secondary" />
-              <span>Pause Motion</span>
-            </>
-          )}
-        </button>
-      </div>
     </div>
   );
 }

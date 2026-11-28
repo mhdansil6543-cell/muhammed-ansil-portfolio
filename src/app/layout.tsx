@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Footer, Navbar, SkipLink } from "@/components/layout";
+import { MotionProvider, ScrollProgress } from "@/components/animations";
 import { SITE_METADATA } from "@/data";
 import "./globals.css";
 
@@ -64,12 +65,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
-        <SkipLink />
-        <Navbar />
-        <main id="main-content" tabIndex={-1} className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <ScrollProgress />
+          <SkipLink />
+          <Navbar />
+          <main id="main-content" tabIndex={-1} className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -12,21 +12,19 @@ export interface CharacterAnimatorProps {
   rig: CharacterRig;
   idleClips: THREE.AnimationClip[];
   pointerRef: React.RefObject<CharacterPointerState>;
-  isPaused: boolean;
   osReducedMotion: boolean;
   isMobileSimplified: boolean;
   onAnimationReady?: () => void;
 }
 
 /**
- * Coordinates idle animation, head tracking, and eye tracking in deterministic sequence
- * within a single `useFrame` loop with zero per-frame React state updates.
+ * Automatically starts and coordinates idle animation, head tracking, and eye tracking
+ * in a single `useFrame` loop with zero per-frame React state updates.
  */
 export function CharacterAnimator({
   rig,
   idleClips,
   pointerRef,
-  isPaused,
   osReducedMotion,
   isMobileSimplified,
   onAnimationReady,
@@ -46,17 +44,16 @@ export function CharacterAnimator({
   useFrame((state, delta) => {
     const safeDelta = Math.min(delta, 0.05);
 
-    // 1. Evaluate base idle breathing, blinking, and facial micro-expressions first.
+    // 1. Evaluate idle breathing, blinking, and facial micro-expressions automatically.
     updateIdle(
       rig,
       safeDelta,
       state.clock.elapsedTime,
-      isPaused,
       isMobileSimplified,
       osReducedMotion,
     );
 
-    // 2. Compute the 3D cursor gaze target relative to the character's current head height.
+    // 2. Compute the 3D cursor gaze target relative to current head position.
     if (rig.bones.head) {
       rig.bones.head.getWorldPosition(headWorldPos.current);
     } else {
@@ -64,7 +61,7 @@ export function CharacterAnimator({
     }
 
     const pointer = pointerRef.current;
-    if (pointer.active && !isPaused) {
+    if (pointer.active) {
       targetWorldPos.current.set(
         headWorldPos.current.x + pointer.x * 0.95,
         headWorldPos.current.y + pointer.y * 0.65 + 0.04,
@@ -78,27 +75,19 @@ export function CharacterAnimator({
       );
     }
 
-    // 3. Apply head tracking, then independent eye tracking on top of the updated head pose.
-    updateHead(
-      rig,
-      targetWorldPos.current,
-      safeDelta,
-      isPaused,
-      isMobileSimplified,
-    );
-    updateEyes(rig, targetWorldPos.current, safeDelta, isPaused);
+    // 3. Apply head tracking, then independent eye tracking on top of updated head pose.
+    updateHead(rig, targetWorldPos.current, safeDelta, isMobileSimplified);
+    updateEyes(rig, targetWorldPos.current, safeDelta);
 
     if (!hasNotifiedFrameRef.current) {
       hasNotifiedFrameRef.current = true;
       if (process.env.NODE_ENV === "development") {
         console.info("[3D:ANIMATION_READY]", {
-          mode: isPaused
-            ? "demand (paused)"
-            : osReducedMotion
-              ? "always (reduced-motion gentle automatic)"
-              : isMobileSimplified
-                ? "always (mobile optimized)"
-                : "always (desktop automatic)",
+          mode: osReducedMotion
+            ? "always (reduced-motion stable pose + tracking)"
+            : isMobileSimplified
+              ? "always (mobile automatic)"
+              : "always (desktop automatic)",
           eyeTrackingSupported: Boolean(
             rig.bones.leftEye && rig.bones.rightEye,
           ),
