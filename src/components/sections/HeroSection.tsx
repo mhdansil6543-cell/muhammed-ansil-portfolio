@@ -5,11 +5,12 @@ import { Container } from "@/components/ui/Container";
 import { GradientText } from "@/components/ui/GradientText";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { HeroSceneCanvas } from "@/components/three/HeroSceneCanvas";
+import { HeroPointerProvider } from "@/components/three/character/HeroPointerContext";
 import { PERSONAL_INFO } from "@/data";
 
 /**
- * Phase 1 Hero section layout establishing primary page heading (`<h1>`),
- * verified identity, navigation actions, and the 3D scene placeholder mount.
+ * Hero section layout establishing primary page heading (`<h1>`),
+ * verified identity, navigation actions, and interactive 3D developer avatar stage.
  */
 export function HeroSection() {
   return (
@@ -20,7 +21,8 @@ export function HeroSection() {
       className="relative overflow-hidden py-14 sm:py-20 lg:py-24"
     >
       <Container size="xl">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <HeroPointerProvider>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-7">
             <Badge variant="secondary" mono>
               <Sparkles aria-hidden="true" className="size-3.5" />
@@ -75,7 +77,8 @@ export function HeroSection() {
           <div className="min-w-0 lg:col-span-5">
             <HeroSceneCanvas />
           </div>
-        </div>
+          </div>
+        </HeroPointerProvider>
       </Container>
     </section>
   );

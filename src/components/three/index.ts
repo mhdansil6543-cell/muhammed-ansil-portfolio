@@ -1,5 +1,5 @@
-export { HeroCanvasRenderer } from "./HeroCanvasRenderer";
-export { HeroScene } from "./HeroScene";
+export { HeroCanvasRenderer, type HeroCanvasRendererProps } from "./HeroCanvasRenderer";
+export { HeroScene, type HeroSceneProps } from "./HeroScene";
 export { HeroSceneCanvas } from "./HeroSceneCanvas";
 export { SceneCamera } from "./SceneCamera";
 export { SceneEnvironment } from "./SceneEnvironment";
@@ -7,4 +7,4 @@ export { SceneErrorBoundary, type SceneErrorBoundaryProps } from "./SceneErrorBo
 export { SceneFallback } from "./SceneFallback";
 export { SceneLighting } from "./SceneLighting";
 export { SceneLoader, type SceneLoaderProps } from "./SceneLoader";
-export { TestStageGeometry } from "./TestStageGeometry";
+export * from "./character";

@@ -7,18 +7,19 @@ function subscribeNoop(): () => void {
   return () => {};
 }
 
-function getClientSnapshot(): boolean {
+function getClientSnapshot(): boolean | null {
   return isWebGLAvailable();
 }
 
-function getServerSnapshot(): boolean {
-  return false;
+function getServerSnapshot(): boolean | null {
+  return null;
 }
 
 /**
- * SSR-safe hook returning whether the current browser can create a WebGL rendering context.
+ * SSR-safe hook returning `null` during SSR/initial hydration and a boolean
+ * indicating client WebGL availability immediately after hydration.
  */
-export function useWebGLSupport(): boolean {
+export function useWebGLSupport(): boolean | null {
   return useSyncExternalStore(
     subscribeNoop,
     getClientSnapshot,

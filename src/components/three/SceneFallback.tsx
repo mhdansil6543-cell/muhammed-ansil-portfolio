@@ -6,13 +6,13 @@ const REASON_LABELS: Record<SceneFallbackReason, string> = {
   "reduced-motion": "Reduced Motion Active",
   "webgl-unsupported": "WebGL Unavailable",
   "context-lost": "WebGL Context Lost",
+  timeout: "Initialization Timeout",
   error: "Static Fallback Active",
 };
 
 /**
- * Accessible static fallback for the 3D hero viewport.
- * Renders cleanly when WebGL is unsupported, context is lost, an error occurs,
- * or the user prefers reduced motion.
+ * Accessible static fallback for the 3D hero viewport when WebGL is unsupported,
+ * context is lost, initialization times out, or an unexpected render error occurs.
  */
 export function SceneFallback({
   reducedMotion = false,
@@ -39,7 +39,7 @@ export function SceneFallback({
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
         <Badge variant="primary" mono>
           <Box aria-hidden="true" className="size-3.5" />
-          3D Stage · Static Mode
+          3D Stage · Static Fallback
         </Badge>
         <span className="font-mono text-xs text-muted">
           {REASON_LABELS[effectiveReason]}
@@ -54,9 +54,9 @@ export function SceneFallback({
           Interactive 3D Hero Environment
         </p>
         <p className="mt-2 max-w-xs text-sm text-muted">
-          {effectiveReason === "reduced-motion"
-            ? "Static stage displayed to respect your reduced-motion preference."
-            : "Displaying an accessible static backdrop because interactive WebGL rendering is unavailable."}
+          {effectiveReason === "timeout"
+            ? "WebGL initialization took too long, so a lightweight static fallback is shown."
+            : "Displaying an accessible static backdrop because WebGL rendering is unavailable."}
         </p>
       </div>
 
