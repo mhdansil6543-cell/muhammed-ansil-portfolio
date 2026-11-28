@@ -1,46 +1,89 @@
 import type { ProjectItem } from "@/types/portfolio";
 
-/**
- * Populated with verified portfolio projects and confirmed links once supplied.
- */
-export const VERIFIED_PROJECTS: ProjectItem[] = [];
-
-/**
- * Phase 1 layout placeholder cards preserving responsive grid geometry
- * without fabricating project claims, repositories, or external links.
- */
-export const PROJECT_PLACEHOLDER_SLOTS: ProjectItem[] = [
+export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: "project-slot-01",
-    title: "Featured Project Slot 01",
+    id: "tes-platform",
+    title: "TES Platform (Training & Management Web Application)",
+    category: "Full-Stack",
     summary:
-      "Phase 1 card layout reserved for a verified project case study, architectural highlights, and confirmed demo/source links.",
-    tags: ["Case Study Slot", "Verified Stack Pending", "Demo Pending"],
+      "Multi-service training and management platform built with Dockerized environments, PostgreSQL, Redis, Celery background tasks, DRF APIs, and responsive React.js views.",
+    highlights: [
+      "Contributed to full-stack feature development in a multi-service training and management platform utilizing Dockerized environments, PostgreSQL, Redis, and Celery background tasks.",
+      "Implemented role-based access control concepts, RESTful API endpoints with Django REST Framework, and responsive React.js frontend views.",
+    ],
+    tags: [
+      "Python",
+      "Django",
+      "DRF",
+      "React.js",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "Docker",
+    ],
+    architectureStyle: "microservices",
     repositoryUrl: null,
     liveUrl: null,
-    status: "placeholder",
+    status: "verified",
   },
   {
-    id: "project-slot-02",
-    title: "Featured Project Slot 02",
+    id: "johnson-ventures",
+    title: "Johnson Ventures Full-Stack Web Application",
+    category: "Full-Stack",
     summary:
-      "Phase 1 card layout reserved for a verified application build, technical challenge summary, and verified repository URL.",
-    tags: ["Architecture Slot", "Verified Stack Pending", "Repo Pending"],
+      "Full-stack web platform connecting a component-driven React.js frontend with a Django backend and relational database layer.",
+    highlights: [
+      "Built a full-stack web platform connecting a component-driven React.js frontend with a Django backend and relational database layer.",
+    ],
+    tags: ["React.js", "Django", "REST APIs"],
+    architectureStyle: "fullstack",
     repositoryUrl: null,
     liveUrl: null,
-    status: "placeholder",
+    status: "verified",
   },
   {
-    id: "project-slot-03",
-    title: "Featured Project Slot 03",
+    id: "ecommerce-system",
+    title: "E-Commerce Frontend & Backend System",
+    category: "Full-Stack",
     summary:
-      "Phase 1 card layout reserved for an interactive or engineering showcase once verified metadata is integrated.",
-    tags: ["Interactive Slot", "Verified Stack Pending", "Media Pending"],
+      "Product catalog interfaces, structured page layouts, and backend data-management logic for order and inventory workflows.",
+    highlights: [
+      "Developed product catalog interfaces, structured page layouts, and backend data-management logic for order and inventory workflows.",
+    ],
+    tags: ["JavaScript", "HTML5/CSS3", "Backend", "SQL Database"],
+    architectureStyle: "commerce",
     repositoryUrl: null,
     liveUrl: null,
-    status: "placeholder",
+    status: "verified",
+  },
+  {
+    id: "retail-sales-analytics",
+    title: "Retail Sales Analytics Dashboard",
+    category: "Data & AI",
+    summary:
+      "Data processing and analysis pipeline transforming retail sales datasets into structured analytical views.",
+    highlights: [
+      "Processed and analyzed retail sales datasets using Python, Pandas, and NumPy to generate structured analytical views.",
+    ],
+    tags: ["Python", "Pandas", "NumPy"],
+    architectureStyle: "analytics",
+    repositoryUrl: null,
+    liveUrl: null,
+    status: "verified",
+  },
+  {
+    id: "enterprise-cms-revamps",
+    title: "Enterprise & CMS Web Revamps (CIPL Services, Drupal & Portfolio Sites)",
+    category: "CMS & Web",
+    summary:
+      "Responsive website redesigns and production delivery for CIPL Services and personal/CMS platforms using WordPress and Drupal.",
+    highlights: [
+      "Redesigned and delivered responsive websites for CIPL Services and personal/CMS platforms using WordPress and Drupal.",
+    ],
+    tags: ["WordPress", "Drupal", "Responsive Design"],
+    architectureStyle: "cms",
+    repositoryUrl: null,
+    liveUrl: null,
+    status: "verified",
   },
 ];
-
-export const PROJECTS_DATA: ProjectItem[] =
-  VERIFIED_PROJECTS.length > 0 ? VERIFIED_PROJECTS : PROJECT_PLACEHOLDER_SLOTS;

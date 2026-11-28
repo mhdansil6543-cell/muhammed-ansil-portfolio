@@ -408,3 +408,53 @@ progress.loading-spinner:indeterminate::-moz-progress-bar {
     --track-color: Canvas;
   }
 }
+
+/* Native <dialog> modal styling & scroll containment per modern-web-guidance */
+dialog.portfolio-modal {
+  margin: auto;
+  padding: 0;
+  inline-size: min(52rem, calc(100dvw - 2rem));
+  max-inline-size: calc(100dvw - 2rem);
+  max-block-size: calc(100dvh - 3rem);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 1.25rem;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 28px 80px rgb(0 0 0 / 0.75);
+}
+
+dialog.portfolio-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.portfolio-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(8 9 13 / 0.78);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  dialog.portfolio-modal::backdrop {
+    backdrop-filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.portfolio-modal[open] {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 200ms ease,
+      translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      display 200ms,
+      overlay 200ms;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    dialog.portfolio-modal[open] {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+}

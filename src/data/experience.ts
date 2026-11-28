@@ -1,45 +1,47 @@
 import type { ExperienceItem } from "@/types/portfolio";
 
-/**
- * Populated with verified work history, roles, and dates once supplied.
- */
-export const VERIFIED_EXPERIENCE: ExperienceItem[] = [];
-
-/**
- * Phase 1 timeline placeholder structure without invented organizations,
- * employment dates, or unverified achievements.
- */
-export const EXPERIENCE_PLACEHOLDER_SLOTS: ExperienceItem[] = [
+export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
-    id: "experience-slot-01",
-    role: "Verified Role Entry Pending",
-    organization: "Organization Name Pending",
-    period: "Dates Pending",
+    id: "prodev-info-solutions",
+    role: "Web & App Developer",
+    organization: "Prodev Info Solutions",
+    period: "22 Nov 2026 – Present (1 Year Experience)",
     location: null,
     summary:
-      "Phase 1 timeline slot prepared for verified role responsibilities, technical scope, and confirmed employment dates.",
+      "Develop and revamp full-stack and CMS web applications using Python, Django, React.js, and WordPress aligned with client and project specifications.",
     highlights: [
-      "Structured slot for verified engineering deliverables",
-      "Structured slot for measurable or confirmed project context",
+      "Develop and revamp full-stack and CMS web applications using Python, Django, React.js, and WordPress aligned with client and project specifications.",
+      "Build modular frontend user interfaces with React.js and implement backend application logic, data workflows, and API integrations using Django.",
+      "Architect website structure, responsive layouts, and content organization to ensure consistent cross-device usability and clean code maintainability.",
+      "Integrate AI-assisted developer tooling into active engineering workflows to streamline documentation review and debugging.",
     ],
-    status: "placeholder",
+    status: "verified",
   },
   {
-    id: "experience-slot-02",
-    role: "Additional Experience Slot Pending",
-    organization: "Organization Name Pending",
-    period: "Dates Pending",
+    id: "skilluno-academy",
+    role: "Full Stack Development Intern",
+    organization: "SkillUno Academy",
+    period: "01 Jan 2026 – 01 Apr 2026",
     location: null,
     summary:
-      "Reserved timeline entry to preserve chronological layout spacing until verified history is provided.",
+      "Completed a three-month intensive Full-Stack Development internship focused on end-to-end web engineering fundamentals and state management.",
     highlights: [
-      "Structured slot for verified collaboration and stack details",
+      "Completed a three-month intensive Full-Stack Development internship focused on end-to-end web engineering fundamentals and state management.",
+      "Engineered and deployed practical applications, including a Task Management (Todo) Application and a Personal Portfolio Website, applying structured frontend and backend practices.",
     ],
-    status: "placeholder",
+    status: "verified",
+  },
+  {
+    id: "riss-technologies",
+    role: "AI & Machine Learning Intern",
+    organization: "Riss Technologies, Calicut",
+    period: "120-Hour Internship",
+    location: "Calicut",
+    summary:
+      "Developed a computer vision yoga pose estimation prototype using Python, OpenCV, and MediaPipe.",
+    highlights: [
+      "Developed a computer vision yoga pose estimation prototype using Python, OpenCV, and MediaPipe to detect human body landmarks and evaluate posture alignment.",
+    ],
+    status: "verified",
   },
 ];
-
-export const EXPERIENCE_DATA: ExperienceItem[] =
-  VERIFIED_EXPERIENCE.length > 0
-    ? VERIFIED_EXPERIENCE
-    : EXPERIENCE_PLACEHOLDER_SLOTS;

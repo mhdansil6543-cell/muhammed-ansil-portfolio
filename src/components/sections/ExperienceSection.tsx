@@ -32,7 +32,12 @@ export function ExperienceSection() {
   });
 
   return (
-    <SectionWrapper id="experience" labelledby="experience-heading" surface="subtle">
+    <SectionWrapper
+      id="experience"
+      labelledby="experience-heading"
+      surface="subtle"
+      atmosphere="cyan-violet"
+    >
       <AnimatedSection>
         <Container size="xl">
           <SectionHeading
@@ -91,11 +96,6 @@ export function ExperienceSection() {
                             <h3 className="text-heading-3 font-semibold text-foreground">
                               {entry.role}
                             </h3>
-                            {entry.status === "placeholder" ? (
-                              <Badge variant="outline" mono>
-                                Pending Verified Data
-                              </Badge>
-                            ) : null}
                           </div>
                           <p className="text-sm font-medium text-muted">
                             {entry.organization}

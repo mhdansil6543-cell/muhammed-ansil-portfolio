@@ -11,6 +11,7 @@ export {
   fadeIn,
   fadeUp,
   interactiveHover,
+  lineMaskReveal,
   scaleReveal,
   slideLeft,
   slideRight,
@@ -21,6 +22,15 @@ export { MotionProvider, type MotionProviderProps } from "./MotionProvider";
 export { ParallaxElement, type ParallaxElementProps } from "./ParallaxElement";
 export { Reveal, type RevealProps } from "./Reveal";
 export { ScrollProgress } from "./ScrollProgress";
+export {
+  SectionAtmosphere,
+  type SectionAtmosphereProps,
+  type SectionAtmosphereVariant,
+} from "./SectionAtmosphere";
+export {
+  SectionLineMask,
+  type SectionLineMaskProps,
+} from "./SectionLineMask";
 export {
   StaggerContainer,
   StaggerItem,

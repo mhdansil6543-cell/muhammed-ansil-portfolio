@@ -1,5 +1,10 @@
+import {
+  Reveal,
+  SectionLineMask,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations";
 import { cn } from "@/lib/cn";
-import { Reveal, StaggerContainer, StaggerItem } from "@/components/animations";
 import { GradientText } from "./GradientText";
 
 export interface SectionHeadingProps {
@@ -13,8 +18,8 @@ export interface SectionHeadingProps {
 }
 
 /**
- * Consistent section title block combining a blurred eyebrow reveal,
- * upward clip heading entrance, and faded summary copy.
+ * Consistent section title block echoing the Hero section's mint-cyan label,
+ * upward line-mask display headline reveal, and staggered summary entrance.
  */
 export function SectionHeading({
   id,
@@ -40,30 +45,36 @@ export function SectionHeading({
       )}
     >
       <StaggerItem variant="blurReveal">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-secondary">
-          {eyebrow}
+        <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#5EEAD4]">
+          <span
+            aria-hidden="true"
+            className="h-px w-5 bg-gradient-to-r from-[#22D3EE] to-transparent"
+          />
+          <span>{eyebrow}</span>
         </p>
       </StaggerItem>
-      <Reveal variant="clipUpReveal" delay={0.06}>
-        <h2
-          id={id}
-          className="text-heading-2 font-bold tracking-tight text-foreground"
-        >
+      <h2
+        id={id}
+        className="text-heading-2 font-bold tracking-tight text-foreground"
+      >
+        <SectionLineMask delay={0.06} className="pb-1 -mb-1">
           {title}
-          {highlight ? (
-            <>
-              {" "}
-              <GradientText variant="accent">{highlight}</GradientText>
-            </>
-          ) : null}
-        </h2>
-      </Reveal>
+        </SectionLineMask>
+        {highlight ? (
+          <>
+            {" "}
+            <SectionLineMask delay={0.14} className="pb-1 -mb-1">
+              <GradientText variant="primary">{highlight}</GradientText>
+            </SectionLineMask>
+          </>
+        ) : null}
+      </h2>
       {description ? (
-        <StaggerItem variant="fadeUp">
+        <Reveal variant="fadeUp" delay={0.16}>
           <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
             {description}
           </p>
-        </StaggerItem>
+        </Reveal>
       ) : null}
     </StaggerContainer>
   );

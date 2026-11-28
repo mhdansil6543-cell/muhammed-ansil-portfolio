@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { fadeIn, VIEWPORT_TRIGGER } from "./animationVariants";
+import { CINEMATIC_EASE, VIEWPORT_TRIGGER } from "./animationVariants";
 
 export interface AnimatedSectionProps {
   children: ReactNode;
@@ -10,15 +10,15 @@ export interface AnimatedSectionProps {
 }
 
 /**
- * Provides smooth visual continuity and opacity arrival across section boundaries.
+ * Provides Hero-matching scale & upward settle continuity as each section enters the viewport.
  */
 export function AnimatedSection({ children, className }: AnimatedSectionProps) {
   return (
     <motion.div
-      variants={fadeIn}
-      initial="hidden"
-      whileInView="visible"
+      initial={{ opacity: 0.9, y: 18, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={VIEWPORT_TRIGGER}
+      transition={{ duration: 0.7, ease: CINEMATIC_EASE }}
       className={className}
     >
       {children}

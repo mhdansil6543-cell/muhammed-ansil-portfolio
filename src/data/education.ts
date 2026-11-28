@@ -1,38 +1,58 @@
-import type { EducationItem } from "@/types/portfolio";
+import type { CertificationItem, EducationItem } from "@/types/portfolio";
 
-/**
- * Populated with verified academic credentials and institutions once supplied.
- */
-export const VERIFIED_EDUCATION: EducationItem[] = [];
-
-/**
- * Phase 1 placeholder structure without invented degrees, certificates,
- * institutions, or graduation dates.
- */
-export const EDUCATION_PLACEHOLDER_SLOTS: EducationItem[] = [
+export const EDUCATION_DATA: EducationItem[] = [
   {
-    id: "education-slot-01",
-    degree: "Verified Degree / Program Pending",
-    institution: "Institution Name Pending",
-    period: "Dates Pending",
-    field: null,
+    id: "bca-fyugp",
+    degree:
+      "Bachelor of Computer Applications (BCA) — Four-Year Undergraduate Programme (FYUGP)",
+    institution: "MES Kalladi College, Mannarkkad",
+    period: "2024 – 2028 (Expected)",
+    field: "Computer Applications",
     summary:
-      "Phase 1 academic card slot ready for verified degree details, institution name, study period, and confirmed coursework.",
-    status: "placeholder",
+      "Undergraduate degree focused on software engineering, relational databases, web development, data structures, and applied computing.",
+    status: "verified",
   },
   {
-    id: "education-slot-02",
-    degree: "Verified Academic / Certification Slot Pending",
-    institution: "Issuing Body Pending",
-    period: "Dates Pending",
-    field: null,
+    id: "higher-secondary",
+    degree: "Higher Secondary – Computer Commerce",
+    institution: "PMSAHSS Elankur",
+    period: "2022 – 2024",
+    field: "Computer Commerce",
     summary:
-      "Reserved slot for additional verified academic credentials or confirmed technical certifications.",
-    status: "placeholder",
+      "Higher secondary concentration combining computer science foundations with commerce principles.",
+    status: "verified",
   },
 ];
 
-export const EDUCATION_DATA: EducationItem[] =
-  VERIFIED_EDUCATION.length > 0
-    ? VERIFIED_EDUCATION
-    : EDUCATION_PLACEHOLDER_SLOTS;
+export const CERTIFICATIONS_DATA: CertificationItem[] = [
+  {
+    id: "cert-adca",
+    title: "Advanced Diploma in Computer Applications (ADCA)",
+    issuer: "Sree Sankaracharya Institution, Manjeri",
+  },
+  {
+    id: "cert-skilluno",
+    title: "Full Stack Development",
+    issuer: "SkillUno Academy",
+  },
+  {
+    id: "cert-cloud",
+    title: "Introduction to Cloud",
+    issuer: "Online Course",
+  },
+  {
+    id: "cert-python-101",
+    title: "Python 101 for Data Science",
+    issuer: "Cognitive Class AI",
+  },
+  {
+    id: "cert-data-analysis",
+    title: "Data Analysis in Python",
+    issuer: null,
+  },
+  {
+    id: "cert-cpp",
+    title: "C++ Programming",
+    issuer: "Saylor.org",
+  },
+];

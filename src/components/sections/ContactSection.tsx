@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Mail, Send } from "lucide-react";
+import { Check, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
 import {
   AnimatedSection,
   CINEMATIC_EASE,
@@ -19,25 +19,58 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { PERSONAL_INFO } from "@/data";
 
 /**
- * Animated Contact section with sequential contact info cards, smooth input focus transitions,
- * and Motion-animated live validation/status feedback.
+ * Animated Contact section displaying verified phone, email, location, GitHub links,
+ * one-click email clipboard copy, and an accessible direct email composer.
  */
 export function ContactSection() {
   const nameId = useId();
   const emailId = useId();
   const messageId = useId();
   const hintId = useId();
+  const [name, setName] = useState("");
+  const [senderEmail, setSenderEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handlePreviewSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleCopyEmail = async () => {
+    if (!PERSONAL_INFO.email || typeof navigator === "undefined") {
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      setStatusMessage(
+        `Email address: ${PERSONAL_INFO.email} (clipboard permission blocked by browser).`,
+      );
+    }
+  };
+
+  const handleComposeSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!PERSONAL_INFO.email) {
+      return;
+    }
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${name.trim() || "Visitor"}`,
+    );
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${senderEmail.trim()}\n\n${message.trim()}`,
+    );
+    window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
     setStatusMessage(
-      "Phase 1 layout preview: form submission will connect to a verified contact endpoint in a later phase.",
+      `Opened your default mail client addressed to ${PERSONAL_INFO.email}.`,
     );
   };
 
   return (
-    <SectionWrapper id="contact" labelledby="contact-heading">
+    <SectionWrapper
+      id="contact"
+      labelledby="contact-heading"
+      atmosphere="cyan-violet"
+    >
       <AnimatedSection>
         <Container size="xl">
           <SectionHeading
@@ -45,7 +78,7 @@ export function ContactSection() {
             eyebrow="06 // Connect"
             title="Get in"
             highlight="Touch"
-            description="Contact architecture prepared for verified email delivery, social handles, and direct inquiries."
+            description="Reach out directly by email, phone, or GitHub for full-stack software engineering roles and collaborative projects."
           />
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -75,26 +108,89 @@ export function ContactSection() {
                   </StaggerItem>
                   <StaggerItem variant="fadeUp">
                     <p className="text-sm leading-relaxed text-muted">
-                      Verified contact email and profile URLs will be linked here once confirmed. Until then, placeholder statuses prevent broken outbound links.
+                      {PERSONAL_INFO.availability}
                     </p>
                   </StaggerItem>
 
                   <StaggerItem
                     variant="scaleReveal"
-                    className="rounded-xl border border-border bg-background/60 p-4 text-sm"
+                    className="flex flex-col gap-3 rounded-xl border border-border bg-background/60 p-4 text-sm"
                   >
-                    <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                      Direct Email
-                    </p>
-                    <p className="mt-1 font-medium text-foreground">
-                      {PERSONAL_INFO.email ?? "Pending verified address"}
-                    </p>
+                    {PERSONAL_INFO.email ? (
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <p className="font-mono text-xs uppercase tracking-wider text-muted">
+                            Email
+                          </p>
+                          <a
+                            href={`mailto:${PERSONAL_INFO.email}`}
+                            className="mt-0.5 inline-block font-medium text-foreground transition-colors hover:text-secondary"
+                          >
+                            {PERSONAL_INFO.email}
+                          </a>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleCopyEmail}
+                          aria-label="Copy email address"
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-secondary/60 hover:text-foreground"
+                        >
+                          {copiedEmail ? (
+                            <>
+                              <Check
+                                aria-hidden="true"
+                                className="size-3.5 text-secondary"
+                              />
+                              <span className="text-secondary">Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy aria-hidden="true" className="size-3.5" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    ) : null}
+
+                    {PERSONAL_INFO.phone ? (
+                      <div className="border-t border-border/70 pt-3">
+                        <p className="font-mono text-xs uppercase tracking-wider text-muted">
+                          Phone
+                        </p>
+                        <a
+                          href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, "")}`}
+                          className="mt-0.5 inline-flex items-center gap-1.5 font-medium text-foreground transition-colors hover:text-secondary"
+                        >
+                          <Phone
+                            aria-hidden="true"
+                            className="size-3.5 text-secondary"
+                          />
+                          <span>{PERSONAL_INFO.phone}</span>
+                        </a>
+                      </div>
+                    ) : null}
+
+                    {PERSONAL_INFO.location ? (
+                      <div className="border-t border-border/70 pt-3">
+                        <p className="font-mono text-xs uppercase tracking-wider text-muted">
+                          Location
+                        </p>
+                        <p className="mt-0.5 inline-flex items-center gap-1.5 text-foreground/90">
+                          <MapPin
+                            aria-hidden="true"
+                            className="size-3.5 text-secondary"
+                          />
+                          <span>{PERSONAL_INFO.location}</span>
+                        </p>
+                      </div>
+                    ) : null}
                   </StaggerItem>
                 </StaggerContainer>
 
                 <div>
                   <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                    Social Profiles
+                    Profiles
                   </p>
                   <SocialLinks links={PERSONAL_INFO.socials} />
                 </div>
@@ -103,21 +199,21 @@ export function ContactSection() {
 
             <Reveal variant="scaleReveal" delay={0.12} className="lg:col-span-7">
               <form
-                onSubmit={handlePreviewSubmit}
+                onSubmit={handleComposeSubmit}
                 aria-describedby={hintId}
                 className="flex flex-col gap-5 rounded-2xl border border-border bg-surface/90 p-6 transition-colors hover:border-[#8B5CF6]/40 sm:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-heading-3 font-semibold text-foreground">
-                    Inquiry Form Layout
+                    Send Direct Inquiry
                   </h3>
-                  <Badge variant="outline" mono>
-                    Phase 1 Preview
+                  <Badge variant="primary" mono>
+                    Direct Mailto Composer
                   </Badge>
                 </div>
 
                 <p id={hintId} className="text-sm text-muted">
-                  Accessible form structure ready for backend wiring; no messages are transmitted in Phase 1.
+                  Completing this form prepares an addressed email draft in your local mail client to {PERSONAL_INFO.email}.
                 </p>
 
                 <StaggerContainer
@@ -137,6 +233,8 @@ export function ContactSection() {
                       name="name"
                       type="text"
                       autoComplete="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
                       required
                       className="min-h-11 rounded-xl border border-border-strong bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted/70 transition-all duration-200 focus:border-secondary focus:shadow-[0_0_0_3px_rgb(34_211_238_/_0.14)]"
@@ -155,6 +253,8 @@ export function ContactSection() {
                       name="email"
                       type="email"
                       autoComplete="email"
+                      value={senderEmail}
+                      onChange={(e) => setSenderEmail(e.target.value)}
                       placeholder="you@domain.com"
                       required
                       className="min-h-11 rounded-xl border border-border-strong bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted/70 transition-all duration-200 focus:border-secondary focus:shadow-[0_0_0_3px_rgb(34_211_238_/_0.14)]"
@@ -173,7 +273,9 @@ export function ContactSection() {
                     id={messageId}
                     name="message"
                     rows={4}
-                    placeholder="Share project details or inquiry context..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share role, project, or collaboration details..."
                     required
                     className="min-h-28 rounded-xl border border-border-strong bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted/70 transition-all duration-200 focus:border-secondary focus:shadow-[0_0_0_3px_rgb(34_211_238_/_0.14)]"
                   />
@@ -186,7 +288,7 @@ export function ContactSection() {
                     size="md"
                     rightIcon={<Send className="size-4" />}
                   >
-                    Test Form Preview
+                    Compose Email Inquiry
                   </Button>
                 </div>
 
@@ -194,7 +296,7 @@ export function ContactSection() {
                   <AnimatePresence mode="wait">
                     {statusMessage ? (
                       <motion.p
-                        key="status-preview"
+                        key={statusMessage}
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}

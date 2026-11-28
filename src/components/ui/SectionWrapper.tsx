@@ -1,4 +1,8 @@
 import type { ReactNode } from "react";
+import {
+  SectionAtmosphere,
+  type SectionAtmosphereVariant,
+} from "@/components/animations";
 import { cn } from "@/lib/cn";
 import type { SectionId } from "@/types/portfolio";
 
@@ -9,26 +13,26 @@ export interface SectionWrapperProps {
   children: ReactNode;
   labelledby?: string;
   surface?: SectionSurface;
+  atmosphere?: SectionAtmosphereVariant | false;
   className?: string;
 }
 
 const SURFACE_CLASSES: Record<SectionSurface, string> = {
   default: "bg-transparent",
-  surface:
-    "border-y border-border/45 bg-gradient-to-b from-surface/55 via-surface/35 to-background/60",
-  subtle:
-    "border-y border-border/35 bg-gradient-to-b from-surface/35 via-surface/20 to-background/45",
+  surface: "bg-transparent",
+  subtle: "bg-transparent",
 };
 
 /**
- * Semantic section wrapper providing consistent vertical rhythm, sticky-header scroll offset,
- * and programmatic focus support (`tabIndex={-1}`) for fragment navigation and scrollspy.
+ * Seamless single-page section wrapper sharing one continuous dark canvas with
+ * feather-masked atmospheric lighting and zero horizontal divider seams.
  */
 export function SectionWrapper({
   id,
   children,
   labelledby,
   surface = "default",
+  atmosphere = "violet-right",
   className,
 }: SectionWrapperProps) {
   return (
@@ -37,12 +41,13 @@ export function SectionWrapper({
       tabIndex={-1}
       aria-labelledby={labelledby}
       className={cn(
-        "relative scroll-mt-20 py-16 sm:py-20 lg:py-28",
+        "relative scroll-mt-20 overflow-hidden py-16 sm:py-20 lg:py-24",
         SURFACE_CLASSES[surface],
         className,
       )}
     >
-      {children}
+      {atmosphere !== false ? <SectionAtmosphere variant={atmosphere} /> : null}
+      <div className="relative z-10">{children}</div>
     </section>
   );
 }

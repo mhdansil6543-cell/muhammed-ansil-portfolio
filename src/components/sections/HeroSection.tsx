@@ -1,4 +1,3 @@
-import { FileDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { GradientText } from "@/components/ui/GradientText";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -11,6 +10,7 @@ import {
   HeroScrollChoreography,
   HeroStageEntrance,
 } from "./HeroReveal";
+import { ResumeDialogTrigger } from "./ResumeDialog";
 
 /**
  * Full-width cinematic Hero composition with coordinated entrance choreography,
@@ -145,33 +145,7 @@ export function HeroSection() {
                     yOffset={10}
                     className="pointer-events-auto flex items-center"
                   >
-                    {PERSONAL_INFO.resumeUrl ? (
-                      <a
-                        href={PERSONAL_INFO.resumeUrl}
-                        download
-                        className="group inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-foreground/90 transition-colors hover:text-secondary"
-                      >
-                        <span>RESUME</span>
-                        <FileDown
-                          aria-hidden="true"
-                          className="size-4 text-secondary transition-transform group-hover:translate-y-0.5"
-                        />
-                      </a>
-                    ) : (
-                      <span
-                        title="Verified CV PDF pending upload"
-                        className="inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-muted/70"
-                      >
-                        <span>RESUME</span>
-                        <FileDown
-                          aria-hidden="true"
-                          className="size-4 text-muted/60"
-                        />
-                        <span className="text-[0.625rem] tracking-[0.12em] text-secondary/75">
-                          Pending PDF
-                        </span>
-                      </span>
-                    )}
+                    <ResumeDialogTrigger />
                   </HeroReveal>
                 </div>
               </Container>

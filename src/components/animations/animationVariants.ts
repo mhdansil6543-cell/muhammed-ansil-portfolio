@@ -123,6 +123,16 @@ export const interactiveHover = {
   transition: { duration: 0.2, ease: CINEMATIC_EASE },
 };
 
+export const lineMaskReveal: Variants = {
+  hidden: {
+    y: "100%",
+  },
+  visible: {
+    y: "0%",
+    transition: { duration: 0.65, ease: CINEMATIC_EASE },
+  },
+};
+
 export const REVEAL_VARIANTS = {
   fadeIn,
   fadeUp,
@@ -133,6 +143,7 @@ export const REVEAL_VARIANTS = {
   blurReveal,
   clipUpReveal,
   clipMediaReveal,
+  lineMaskReveal,
 } as const;
 
 export type RevealVariantName = keyof typeof REVEAL_VARIANTS;
