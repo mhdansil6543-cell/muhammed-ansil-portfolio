@@ -1,26 +1,412 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Core palette tokens */
+  --color-bg: #08090d;
+  --color-surface: #10131c;
+  --color-surface-elevated: #161a26;
+  --color-primary: #8b5cf6;
+  --color-primary-emphasis: #7c3aed;
+  --color-secondary: #22d3ee;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a1a1aa;
+  --color-border: #27272a;
+  --color-border-strong: #3f3f46;
+
+  /* Layout & sizing tokens */
+  --header-height: 4.5rem;
+  --section-space-y: clamp(4rem, 3rem + 4vw, 7rem);
+  --container-gutter: clamp(1rem, 0.75rem + 1.5vw, 2.5rem);
+
+  /* Typography tokens */
+  --text-display: clamp(2.125rem, 1.5rem + 3vw, 4.25rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+  --text-h3: clamp(1.2rem, 1.05rem + 0.65vw, 1.5rem);
+  --text-body-lg: clamp(1rem, 0.95rem + 0.35vw, 1.1875rem);
+
+  /* Scrollbar & native UI tokens */
+  --scrollbar-track: #08090d;
+  --scrollbar-thumb: #3f3f46;
+
+  accent-color: var(--color-secondary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-primary: var(--color-primary);
+  --color-primary-emphasis: var(--color-primary-emphasis);
+  --color-secondary: var(--color-secondary);
+  --color-foreground: var(--color-text-primary);
+  --color-muted: var(--color-text-secondary);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(ellipse 70% 45% at 50% -10%, rgb(139 92 246 / 0.14), transparent 70%),
+      radial-gradient(ellipse 45% 35% at 90% 15%, rgb(34 211 238 / 0.08), transparent 70%);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-align: start;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  main:focus,
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  :where(a, button, summary, input, textarea, select, [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgb(139 92 246 / 0.35);
+    color: var(--color-text-primary);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Legacy WebKit scrollbar fallback where scrollbar-color is unsupported */
+@supports not (scrollbar-color: auto) {
+  :root::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  :root::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  :root::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+/* Reusable semantic typography & container utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.text-display {
+  font-size: var(--text-display);
+  line-height: 1.08;
+}
+
+.text-heading-2 {
+  font-size: var(--text-h2);
+  line-height: 1.15;
+}
+
+.text-heading-3 {
+  font-size: var(--text-h3);
+  line-height: 1.25;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background-color: var(--color-secondary);
+  color: var(--color-bg);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 0.45);
+}
+
+.skip-link:focus-visible {
+  inset-block-start: 1rem;
+}
+
+/* Gradient text with accessible Forced Colors Mode fallback */
+.gradient-text {
+  background-image: linear-gradient(115deg, var(--color-text-primary) 0%, var(--color-primary) 52%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-accent {
+  background-image: linear-gradient(110deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .gradient-text,
+  .gradient-text-accent {
+    background-image: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+/* Sticky header progressive scroll-state enhancement + fallback class */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  container-type: scroll-state;
+  container-name: site-header;
+}
+
+.site-header-bar {
+  border-block-end: 1px solid transparent;
+  background-color: rgb(8 9 13 / 0.55);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .site-header-bar {
+    backdrop-filter: blur(12px);
+  }
+}
+
+@container site-header scroll-state(stuck: top) {
+  .site-header-bar {
+    border-block-end-color: var(--color-border);
+    background-color: rgb(8 9 13 / 0.9);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  }
+}
+
+.site-header.is-stuck .site-header-bar {
+  border-block-end-color: var(--color-border);
+  background-color: rgb(8 9 13 / 0.9);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+}
+
+/* Active navigation marker synced via IntersectionObserver + aria-current */
+.nav-link {
+  white-space: nowrap;
+}
+
+.nav-link[data-active="true"],
+.nav-link[aria-current="location"] {
+  color: var(--color-text-primary);
+  background-color: rgb(139 92 246 / 0.16);
+  border-color: rgb(139 92 246 / 0.45);
+}
+
+/* Subtle architectural dot grid for hero & 3D stage framing */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgb(39 39 42 / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(39 39 42 / 0.35) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+/* Native modal drawer animation for mobile navigation */
+.mobile-drawer {
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  inline-size: min(21rem, 88dvw);
+  max-inline-size: 100dvw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-inline-start: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: -16px 0 48px rgb(0 0 0 / 0.65);
+}
+
+.mobile-drawer::backdrop {
+  background-color: rgb(8 9 13 / 0.72);
+}
+
+@supports (backdrop-filter: blur(6px)) {
+  .mobile-drawer::backdrop {
+    backdrop-filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-drawer[open] {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 220ms ease,
+      translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      display 220ms,
+      overlay 220ms;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    .mobile-drawer[open] {
+      opacity: 0;
+      translate: 100% 0;
+    }
+  }
+}
+
+/* Ambient float animation strictly gated on no-preference */
+@keyframes subtle-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.ambient-glow {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-glow {
+    animation: subtle-pulse-glow 6s ease-in-out infinite;
+  }
+}
+
+/* Native indeterminate <progress> spinner for 3D scene loading state */
+@property --arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 150deg;
+}
+
+@keyframes progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes progress-dash {
+  0% {
+    --arc-start: 0deg;
+    --arc-end: 20deg;
+  }
+  50% {
+    --arc-start: 90deg;
+    --arc-end: 320deg;
+  }
+  100% {
+    --arc-start: 360deg;
+    --arc-end: 380deg;
+  }
+}
+
+progress.loading-spinner:indeterminate {
+  --size: 2.5rem;
+  --thickness: 3px;
+  --spinner-color: var(--color-secondary);
+  --track-color: rgb(139 92 246 / 0.22);
+  --spinner-duration: 1.4s;
+
+  position: relative;
+  display: inline-block;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border: 0;
+  border-radius: 9999px;
+  appearance: none;
+  background: conic-gradient(
+      from calc(90deg + var(--arc-start)),
+      var(--spinner-color) calc(var(--arc-end) - var(--arc-start)),
+      transparent 0
+    )
+    var(--track-color);
+  mask-image: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--thickness)),
+    #000 calc(100% - var(--thickness))
+  );
+  animation:
+    progress-spin var(--spinner-duration) linear infinite,
+    progress-dash 2.4s ease-in-out infinite;
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-bar,
+progress.loading-spinner:indeterminate::-webkit-progress-value,
+progress.loading-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.loading-spinner:indeterminate {
+    --spinner-duration: 6s;
+    --arc-start: 0deg;
+    --arc-end: 150deg;
+    animation: progress-spin var(--spinner-duration) linear infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  progress.loading-spinner:indeterminate {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
 }
