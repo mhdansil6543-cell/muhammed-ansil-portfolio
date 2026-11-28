@@ -3,18 +3,18 @@
 import { COLORS } from "@/styles/tokens";
 
 /**
- * Studio portrait lighting rig highlighting the character's face, eyes, hair,
- * and outfit with violet (#8B5CF6) and cyan (#22D3EE) rim accents.
+ * Cinematic portrait lighting rig featuring soft facial illumination,
+ * cyan/teal behind-character glow rim, and purple rim accent from upper-right orb.
  */
 export function SceneLighting() {
   return (
     <>
-      <ambientLight intensity={0.7} color="#f4f4f5" />
-      <hemisphereLight args={["#e0e7ff", "#10131C", 0.6]} />
+      <ambientLight intensity={0.62} color="#f4f4f5" />
+      <hemisphereLight args={["#dbeafe", "#08090D", 0.58]} />
 
-      {/* Warm-neutral front-top key light for natural facial modeling */}
+      {/* Warm-neutral front-top key light for crisp facial modeling */}
       <directionalLight
-        position={[1.8, 2.8, 3.2]}
+        position={[1.5, 2.6, 3.1]}
         intensity={2.05}
         color="#fffbf5"
         castShadow
@@ -28,37 +28,46 @@ export function SceneLighting() {
         shadow-bias={-0.0003}
       />
 
-      {/* Soft front facial fill preventing harsh under-eye shadows */}
+      {/* Soft front-left cool facial fill preventing harsh shadows */}
       <directionalLight
-        position={[-1.6, 1.6, 2.5]}
-        intensity={0.95}
-        color="#e0e7ff"
+        position={[-1.6, 1.55, 2.4]}
+        intensity={1.0}
+        color="#e0f2fe"
       />
 
       {/* Crisp frontal eye specular catchlight */}
       <pointLight
-        position={[0.35, 1.72, 1.35]}
-        intensity={1.6}
+        position={[0.25, 1.72, 1.45]}
+        intensity={1.55}
         distance={5}
         decay={2}
         color="#ffffff"
       />
 
-      {/* Brand violet and cyan silhouette rim highlights */}
+      {/* Cyan / teal rim highlights behind left shoulder & crown */}
       <pointLight
-        position={[-1.5, 1.9, -1.1]}
-        intensity={9}
-        distance={8}
-        decay={2}
-        color={COLORS.primary}
-      />
-
-      <pointLight
-        position={[1.5, 1.7, -1.1]}
-        intensity={8}
+        position={[-1.05, 1.82, -1.0]}
+        intensity={10.5}
         distance={8}
         decay={2}
         color={COLORS.secondary}
+      />
+
+      <pointLight
+        position={[0, 1.52, -1.15]}
+        intensity={7.5}
+        distance={7}
+        decay={2}
+        color="#14b8a6"
+      />
+
+      {/* Purple rim accent aligned with upper-right floating orb */}
+      <pointLight
+        position={[1.38, 1.86, -0.95]}
+        intensity={10.5}
+        distance={8}
+        decay={2}
+        color={COLORS.primary}
       />
     </>
   );

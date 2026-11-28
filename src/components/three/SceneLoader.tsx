@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/cn";
 import type { SceneLifecycleStatus } from "@/types/three";
 
@@ -17,7 +16,7 @@ const STATUS_LABELS: Record<SceneLifecycleStatus, string> = {
 };
 
 /**
- * Accessible loading state matching the 3D stage footprint to prevent layout shift (CLS).
+ * Seamless borderless loading state matching the 3D hero stage footprint to prevent CLS.
  */
 export function SceneLoader({
   status = "INITIALIZING",
@@ -29,32 +28,19 @@ export function SceneLoader({
   return (
     <div
       className={cn(
-        "relative flex min-h-[22rem] sm:min-h-[26rem] lg:min-h-[30rem] w-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface/95 p-5 sm:p-6 shadow-[0_24px_64px_rgb(0_0_0_/_0.55)]",
+        "relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-background/90 p-6 text-center",
         className,
       )}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-architectural-grid opacity-45"
+        className="pointer-events-none absolute size-64 rounded-full bg-[#22D3EE]/12 blur-3xl"
       />
-
-      <div className="relative z-10 flex items-center justify-between gap-2">
-        <Badge variant="secondary" mono>
-          3D Avatar · Module 2.2
-        </Badge>
-        <span className="font-mono text-xs text-muted">{status}</span>
-      </div>
-
-      <div className="relative z-10 my-auto flex flex-col items-center justify-center gap-4 py-8 text-center">
+      <div className="relative z-10 flex flex-col items-center gap-3">
         <progress aria-label="Loading 3D avatar" className="loading-spinner" />
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
           {displayLabel}
         </p>
-      </div>
-
-      <div className="relative z-10 flex items-center justify-between border-t border-border/80 pt-3 font-mono text-[0.75rem] text-muted">
-        <span>WebGL Renderer</span>
-        <span>{status === "INITIALIZING" ? "Preparing" : "Loading GLB"}</span>
       </div>
     </div>
   );

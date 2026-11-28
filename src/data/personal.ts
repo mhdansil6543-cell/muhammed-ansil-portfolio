@@ -8,9 +8,13 @@ import type { PersonalInfo } from "@/types/portfolio";
 export const PERSONAL_INFO: PersonalInfo = {
   fullName: "Muhammed Ansil M",
   shortName: "Ansil",
+  brandName: "ANSIL",
   monogram: "MA",
   portfolioTitle: "3D Personal Portfolio",
-  phaseLabel: "Phase 1 · Architecture & Design System",
+  roleEyebrow: "UI & UX SPECIALIST",
+  roleHeadlinePrimary: "FULL STACK",
+  roleHeadlineSecondary: "DEVELOPER",
+  phaseLabel: "3D Interactive Portfolio",
   heroSummary:
     "Personal portfolio foundation for Muhammed Ansil M. Built with a modular Next.js App Router architecture and dark design system ready for verified content and interactive 3D scenes.",
   aboutSummary:
@@ -18,6 +22,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   location: null,
   availability: null,
   email: null,
+  resumeUrl: null,
   copyrightYear: 2026,
   socials: [
     {

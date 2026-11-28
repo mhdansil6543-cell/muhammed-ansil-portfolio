@@ -16,7 +16,7 @@
   --color-border-strong: #3f3f46;
 
   /* Layout & sizing tokens */
-  --header-height: 4.5rem;
+  --header-height: 3.75rem;
   --section-space-y: clamp(4rem, 3rem + 4vw, 7rem);
   --container-gutter: clamp(1rem, 0.75rem + 1.5vw, 2.5rem);
 
@@ -242,8 +242,6 @@
 .nav-link[data-active="true"],
 .nav-link[aria-current="location"] {
   color: var(--color-text-primary);
-  background-color: rgb(139 92 246 / 0.16);
-  border-color: rgb(139 92 246 / 0.45);
 }
 
 /* Subtle architectural dot grid for hero & 3D stage framing */

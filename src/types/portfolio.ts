@@ -27,14 +27,19 @@ export interface SocialLink {
 export interface PersonalInfo {
   fullName: string;
   shortName: string;
+  brandName: string;
   monogram: string;
   portfolioTitle: string;
+  roleEyebrow: string;
+  roleHeadlinePrimary: string;
+  roleHeadlineSecondary: string;
   phaseLabel: string;
   heroSummary: string;
   aboutSummary: string;
   location: string | null;
   availability: string | null;
   email: string | null;
+  resumeUrl: string | null;
   copyrightYear: number;
   socials: SocialLink[];
 }

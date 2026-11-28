@@ -9,23 +9,30 @@ import type { CameraViewportPreset } from "@/types/three";
 function getCameraPreset(widthPx: number, heightPx: number): CameraViewportPreset {
   const aspect = heightPx > 0 ? widthPx / heightPx : 1;
 
-  if (widthPx < 420 || aspect < 0.85) {
+  if (widthPx < 640 || aspect < 0.95) {
     return {
-      position: [0, 1.48, 1.68],
-      lookAt: [0, 1.44, 0],
+      position: [0, 1.41, 1.66],
+      lookAt: [0, 1.38, 0],
       fov: 35,
     };
   }
-  if (widthPx < 640) {
+  if (widthPx < 1024) {
     return {
-      position: [0, 1.56, 1.64],
-      lookAt: [0, 1.52, 0],
-      fov: 34,
+      position: [0, 1.32, 2.02],
+      lookAt: [0, 1.29, 0],
+      fov: 33,
+    };
+  }
+  if (widthPx < 1366) {
+    return {
+      position: [0, 1.41, 1.9],
+      lookAt: [0, 1.37, 0],
+      fov: 32,
     };
   }
   return {
-    position: [0, 1.59, 1.44],
-    lookAt: [0, 1.55, 0],
+    position: [0, 1.5, 1.74],
+    lookAt: [0, 1.46, 0],
     fov: 32,
   };
 }

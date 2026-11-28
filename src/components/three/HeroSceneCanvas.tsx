@@ -7,6 +7,7 @@ import {
   useState,
   type ComponentType,
 } from "react";
+import { cn } from "@/lib/cn";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import type { SceneFallbackReason, SceneLifecycleStatus } from "@/types/three";
@@ -17,12 +18,14 @@ import { SceneLoader } from "./SceneLoader";
 
 const INIT_TIMEOUT_MS = 20000;
 
+export interface HeroSceneCanvasProps {
+  className?: string;
+}
+
 /**
- * SSR-safe client orchestrator for the Hero 3D scene.
- * Preserves 3D rendering in reduced-motion mode (static pose with optional toggle),
- * tracks explicit WebGL lifecycle states, and guards against indefinite loading.
+ * SSR-safe client orchestrator for the seamless central 3D developer avatar stage.
  */
-export function HeroSceneCanvas() {
+export function HeroSceneCanvas({ className }: HeroSceneCanvasProps) {
   const osReducedMotion = useReducedMotion();
   const webglSupported = useWebGLSupport();
 
@@ -117,9 +120,11 @@ export function HeroSceneCanvas() {
     setIsMotionPaused((prev) => !prev);
   }, []);
 
+  const stageClassName = cn("h-full w-full", className);
+
   if (webglSupported === null) {
     return (
-      <div className="w-full">
+      <div className={stageClassName}>
         <SceneLoader status="INITIALIZING" />
       </div>
     );
@@ -127,7 +132,7 @@ export function HeroSceneCanvas() {
 
   if (webglSupported === false) {
     return (
-      <div className="w-full">
+      <div className={stageClassName}>
         <SceneFallback reason="webgl-unsupported" />
       </div>
     );
@@ -135,7 +140,7 @@ export function HeroSceneCanvas() {
 
   if (status === "ERROR") {
     return (
-      <div className="w-full">
+      <div className={stageClassName}>
         <SceneFallback reason={fallbackReason ?? "error"} />
       </div>
     );
@@ -143,14 +148,14 @@ export function HeroSceneCanvas() {
 
   if (!Renderer) {
     return (
-      <div className="w-full">
+      <div className={stageClassName}>
         <SceneLoader status={status} />
       </div>
     );
   }
 
   return (
-    <div className="w-full">
+    <div className={stageClassName}>
       <SceneErrorBoundary fallback={<SceneFallback reason="error" />}>
         <Renderer
           status={status}

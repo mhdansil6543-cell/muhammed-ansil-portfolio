@@ -25,9 +25,20 @@ export function CharacterController({
   const { pointerRef } = useHeroPointer();
   const canvasWidth = useThree((state) => state.size.width);
 
-  const isMobileSimplified = canvasWidth > 0 && canvasWidth < 460;
-  const characterScale = isMobileSimplified ? 0.94 : 1;
-  const characterOffsetX = isMobileSimplified ? 0.045 : 0.055;
+  const isMobileSimplified = canvasWidth > 0 && canvasWidth < 640;
+  let characterScale = 1;
+  let characterOffsetX = 0.055;
+
+  if (canvasWidth > 0 && canvasWidth < 640) {
+    characterScale = 0.94;
+    characterOffsetX = 0.045;
+  } else if (canvasWidth >= 640 && canvasWidth < 1024) {
+    characterScale = 0.88;
+    characterOffsetX = 0.045;
+  } else if (canvasWidth >= 1024 && canvasWidth < 1366) {
+    characterScale = 0.94;
+    characterOffsetX = 0.05;
+  }
 
   return (
     <group position={[characterOffsetX, 0, 0]} scale={characterScale}>

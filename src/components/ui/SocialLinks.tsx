@@ -5,6 +5,8 @@ import type { SocialLink, SocialPlatform } from "@/types/portfolio";
 export interface SocialLinksProps {
   links: SocialLink[];
   showLabels?: boolean;
+  variant?: "pill" | "minimal";
+  orientation?: "horizontal" | "vertical";
   className?: string;
 }
 
@@ -44,10 +46,21 @@ function PlatformIcon({ platform }: { platform: SocialPlatform }) {
 export function SocialLinks({
   links,
   showLabels = true,
+  variant = "pill",
+  orientation = "horizontal",
   className,
 }: SocialLinksProps) {
+  const isVertical = orientation === "vertical";
+  const isMinimal = variant === "minimal";
+
   return (
-    <ul className={cn("flex flex-wrap items-center gap-3", className)}>
+    <ul
+      className={cn(
+        "flex flex-wrap items-center gap-3",
+        isVertical && "flex-row md:flex-col md:items-start md:gap-2",
+        className,
+      )}
+    >
       {links.map((item) => {
         const isVerified = item.status === "verified" && Boolean(item.href);
 
@@ -60,14 +73,34 @@ export function SocialLinks({
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noopener noreferrer" : undefined}
                 aria-label={`${item.label}${item.handle ? `: ${item.handle}` : ""}`}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-[#8B5CF6]/65 hover:bg-surface-elevated"
+                className={cn(
+                  "inline-flex items-center justify-center transition-all",
+                  isMinimal
+                    ? "size-10 rounded-lg text-foreground/85 hover:-translate-y-0.5 hover:text-secondary"
+                    : "min-h-11 min-w-11 gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-foreground hover:border-[#8B5CF6]/65 hover:bg-surface-elevated",
+                )}
               >
                 <PlatformIcon platform={item.platform} />
-                {showLabels ? <span>{item.label}</span> : null}
-                {isExternal ? (
+                {showLabels && !isMinimal ? <span>{item.label}</span> : null}
+                {isExternal && !isMinimal ? (
                   <ArrowUpRight aria-hidden="true" className="size-3.5 text-muted" />
                 ) : null}
               </a>
+            </li>
+          );
+        }
+
+        if (isMinimal) {
+          return (
+            <li key={item.id}>
+              <span
+                role="img"
+                aria-label={`${item.label} profile link pending verification`}
+                title={`${item.label} URL pending verification`}
+                className="inline-flex size-10 items-center justify-center rounded-lg text-muted/55"
+              >
+                <PlatformIcon platform={item.platform} />
+              </span>
             </li>
           );
         }
